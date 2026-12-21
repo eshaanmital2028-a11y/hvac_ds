@@ -56,7 +56,7 @@ How it differs from the older script:
   `sbatch adoption.sbatch` once before the first run.
 * **One heat pump by default;** `--pumps 10` averages ten.
 
-Everything else about a home comes from `digital_twin_reference_FULL.parquet`, the loop scripts' own twin.
+Everything else about a home comes from `digital_twin_reference_FULL.parquet`
 
 ## ResStock insulation (`--twin resstock`)
 
