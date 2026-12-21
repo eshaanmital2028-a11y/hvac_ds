@@ -62,3 +62,5 @@ Everything else about a home comes from `digital_twin_reference_FULL.parquet`
 
 `sbatch build_twin.sbatch` writes `EnergyModeling_InputFiles/digital_twin_reference_FULL_resstock.parquet` (log
 `build_twin_JOBID.log`). 
+
+
