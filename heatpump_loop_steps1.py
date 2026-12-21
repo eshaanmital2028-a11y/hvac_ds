@@ -1,3 +1,14 @@
+""" Electric resistance and heat pump/ac energy use for all Virginia households. We selected households that had heat pumps in ten_seed_model_RF.ipynb. We then sized heat pumps in the preprocessing script.
+All homes are assumed to have ACs since Virginia has very high AC adoption. 
+
+ * Indoor Setpoints: Set by ATUS Data
+ * Outdoor Setpoints: Set by Climate Scenario / NLDAS 2020 Data
+ * Heat Pump/AC Sizing (preprocessing file) that relies on ASHP ENERGY STAR Directory.
+ 
+
+"""
+
+
 import os
 import sys
 import gc
