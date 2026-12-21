@@ -5,7 +5,7 @@ Heating and cooling electricity for Virginia households, hourly, for 2020 weathe
 ## to run it
 
 ```bash
-cd /project/bii_nssac/EnergyModelling/HeatPump/Complete_Updated_HVAC_Electricity_Model
+cd /Complete_Updated_HVAC_Electricity_Model
 sbatch run_hvac.sbatch 585 51059 ehp
 sbatch run_hvac.sbatch baseline 51059 all --pumps 10 --sizing both
 ```
