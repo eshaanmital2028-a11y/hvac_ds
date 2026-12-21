@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/sfs/gpfs/tardis/project/bii_nssac/EnergyModelling/HeatPump/Complete_Updated_HVAC_Electricity_Model/resstock_insulation.py", line 147, in <module>
+    for name, table in (("roof/ceiling", roof_table(region)), ("wall", wall_table(region))):
+                                         ~~~~~~~~~~^^^^^^^^
+  File "/sfs/gpfs/tardis/project/bii_nssac/EnergyModelling/HeatPump/Complete_Updated_HVAC_Electricity_Model/resstock_insulation.py", line 120, in roof_table
+    return _collapse(rows, top_of_house)
+  File "/sfs/gpfs/tardis/project/bii_nssac/EnergyModelling/HeatPump/Complete_Updated_HVAC_Electricity_Model/resstock_insulation.py", line 94, in _collapse
+    total = total.add(weight * distribution(row), fill_value=0.0)
+                               ~~~~~~~~~~~~^^^^^
+  File "/sfs/gpfs/tardis/project/bii_nssac/EnergyModelling/HeatPump/Complete_Updated_HVAC_Electricity_Model/resstock_insulation.py", line 113, in top_of_house
+    raise ValueError(f"probabilities of {attic}, {region} do not add up to 1")
+ValueError: probabilities of Vented Attic, CR08 do not add up to 1
