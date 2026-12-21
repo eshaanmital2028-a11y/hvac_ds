@@ -1,6 +1,6 @@
 # Complete HVAC Electricity Model
 
-Heating and cooling electricity for Virginia households, hourly, for 2020 weather or a climate scenario (ssp245 and 585).
+Heating and cooling electricity for Virginia households, hourly, for 2020 weather or a climate scenario (ssp245 and 585). disclaimer: the full completed model will be available in dataverse soon. this is the unfinished version. here is the preliminary readme for the full one.
 
 ## to run it
 
