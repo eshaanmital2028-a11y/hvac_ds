@@ -1,0 +1,7 @@
+*.csv
+*.sbatch
+*heatpump_preprocessing_steps.py
+*weather_loop_all_states.py
+*weather_loop.py
+*xgboost_window_model
+*.parquet

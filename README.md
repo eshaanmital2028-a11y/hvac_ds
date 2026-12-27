@@ -1,45 +1,45 @@
-# Complete HVAC Electricity Model
+# Complete Heating, Ventilation, A/C Electricity Model using the Per-Household Heat Pump Adoption and Spatial Energy Modeling Framework
 
-Heating and cooling electricity for Virginia households, hourly, for 2020 weather or a climate scenario (ssp245 and 585). disclaimer: the full completed model will be available in dataverse soon. this is the unfinished version. here is the preliminary readme for the full one.
+Heating and cooling electricity (which includes heat pumps, resistance, A/C) for the households of any county (and DC) in mainland US. 
+Created for 2020 weather and SSP-2 4.5 and SSP-5 8.5 Climate Scenarios (defined 2020 by UTC). This is easy to replace for other years by swapping temperature folder.
 
-## to run it
+## Run this model
 
-```bash
-cd /Complete_Updated_HVAC_Electricity_Model
-sbatch run_hvac.sbatch 585 51059 ehp
-sbatch run_hvac.sbatch baseline 51059 all --pumps 10 --sizing both
-```
+Create an SBATCH file and run for any county from hvac_model.py. This requires using UVA Biocomplexity's NSSAC synthetic population, including the time-use data.
+
+    `python hvac_model.py <scenario> <fips> <households> [--pumps 1-10] [--sizing percentile|rot|both][--start 2020-07-01] [--end 2020-07-31] [--timezone America/Denver] [--out DIR]`
+
+The first three values are required, in this order:
 
 | Value | Choices |
 |---|---|
 | climate scenario | `baseline`, `245`, `585` |
-| county FIPS code | a Virginia county or city, `51...` |
+| county FIPS code | state FIPS + county FIPS, e.g. `51059` (Fairfax, VA) or `6051` (Mono, CA) |
 | households | `all`, or `ehp` (homes with an electric heat pump) |
 
-Options, after these reqrured values:
+Options, this:
 
 | Option | Choices | Default |
 |---|---|---|
 | `--pumps` | `1` to `10`: heat pumps averaged per home, closest in size first | `1` |
 | `--sizing` | `percentile` (design temperature), `rot` (20 Btu/h per sq ft), `both` | `percentile` |
-| `--start`, `--end` | days of 2020, such as `2020-07-01` | the whole year |
+| `--start`, `--end` | days of yr 2020, such as `2020-07-01` | the whole year |
+| `--timezone` | the county's time zone, such as `America/Denver` (for states with more than one zone) | the state's main zone |
 | `--out` | a folder for the results | `results/...` here |
-| `--twin` | `original` (the loop scripts' twin) or `resstock` (ResStock insulation, see below) | `original` |
-
-
 
 ## Results
-
-Results:
-`results/<scenario>/county_<fips>_<households>_<n>pumps/` 
-
-* `county_hourly.csv`: all chosen homes added up, one row per day and hour: `heating_kwh`, `cooling_kwh`, `total_kwh`.
+`results/<scenario>/county_<fips>_<households>_<n>pumps_state/` 
+* `county_hourly.csv`: all the chosen homes added with, one row per day and hour: `heating_kwh`, `cooling_kwh`, `total_kwh`.
 * `homes/<date>.parquet`: one row per household: `climate_key`, `date`, `equipment` (1 heat pump, 2 electric
   resistance, 3 natural gas, 4 other), the day's `heating_kwh`, `cooling_kwh`, `total_kwh`, and `heating_h00..h23`,
   `cooling_h00..h23`.
 
 
-Days and hours are Eastern Standard Time (EST) so as not to have two hrs with different values on one day and have consistent 24-hr load profiles.
+Days are the county's local standard time (no daylight saving for ease of creating 24-hour profiles.) The setpoint hours follow the local clock. The
+NLDAS file ends at midnight UTC, so the last hours of 31 December (5 in the East, 8 in the West) are empty. To rectify this, run the model for the next year and swap weather data.
+
+## What the model does
+
 
 | Home | Heating | Cooling |
 |---|---|---|
@@ -47,18 +47,13 @@ Days and hours are Eastern Standard Time (EST) so as not to have two hrs with di
 | electric resistance | the whole heating load | heat pump cooling |
 | natural gas or other fuel | none | heat pump cooling |
 
-Every house is cooled in this model because virginia has a high adoption rate.
+Every home is cooled. This was an assumption made, since the framework was designed for Virginia. This is not accurate for some states (e.g., Washington (State)).
+To rectify this, we propose adding a binary A/C adoption classifier.
 
-How it differs from the older script:
+## The state twins: ResStock insulation and nationwide windows
 
-* **Which homes have a heat pump** comes from `Adoption/best_random_forest_virginia.joblib`. `adoption.py` applies it
-  giving each home the random number it had in `ten_seed_model_RF.ipynb`, and writes `heat_pump_homes_va.parquet` here. Run
-  `sbatch adoption.sbatch` once before the first run.
-* **One heat pump by default;** `--pumps 10` averages ten.
+`build_twin_resstock.py` climate makes the NLDAS (weather) files. Then, `build_twin_resstock.py --S <state FIPS>` writes one twin per state.
 
-Everything else about a home comes from `digital_twin_reference_FULL.parquet`
+`resstock_insulation.py` builds the tables (`python resstock_insulation.py VA` prints them). The twin has no attic or
+wall type, so they are summed out, meaning weighted by how common each is in that region and age:
 
-## ResStock insulation (`--twin resstock`)
-
-`sbatch build_twin.sbatch` writes `EnergyModeling_InputFiles/digital_twin_reference_FULL_resstock.parquet` (log
-`build_twin_JOBID.log`). 
