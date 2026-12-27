@@ -50,8 +50,8 @@ NLDAS file ends at midnight UTC, so the last hours of 31 December (5 in the East
 Every home is cooled. This was an assumption made, since the framework was designed for Virginia. This is not accurate for some states (e.g., Washington (State)).
 To rectify this, we propose adding a binary A/C adoption classifier.
 
-## The state twins: ResStock insulation and nationwide windows
-
+## The state twins: Adoption, ResStock insulation and then nationwide windows
+`process_base_synthetic_population.py` adds adoption to the populations.
 `build_twin_resstock.py` climate makes the NLDAS (weather) files. Then, `build_twin_resstock.py --S <state FIPS>` writes one twin per state.
 
 `resstock_insulation.py` builds the tables (`python resstock_insulation.py VA` prints them). The twin has no attic or
