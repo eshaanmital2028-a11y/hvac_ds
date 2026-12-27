@@ -57,3 +57,15 @@ To rectify this, we propose adding a binary A/C adoption classifier.
 `resstock_insulation.py` builds the tables (`python resstock_insulation.py VA` prints them). The twin has no attic or
 wall type, so they are summed out, meaning weighted by how common each is in that region and age:
 
+
+Packages / Setup:
+To rebuild the environment:
+`module load miniforge
+python3 -m venv ~/hvac-env
+source ~/hvac-env/bin/activate
+pip install numpy==2.5.4 pandas==3.1.0 polars==2.2.0 pyarrow==26.0.0 tzdata==2026.5 \
+            scipy==1.18.1 xarray==2026.9.0 netCDF4==1.7.5.1.post1 xgboost==3.4.1 \
+            scikit-learn==1.8.0 joblib==1.6.0 geopandas==1.2.0 shapely==2.2.0 pyproj==3.8.0`
+
+
+
